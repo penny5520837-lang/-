@@ -17,6 +17,21 @@
   --color-shadow: rgba(32, 39, 53, 0.08);
 }
 
+:root[data-theme="dark"] {
+  --color-page: #171a22;
+  --color-surface: #222733;
+  --color-on-accent: #ffffff;
+  --color-text: #edf0f7;
+  --color-muted: #a4adbd;
+  --color-border: #3a4352;
+  --color-accent: #8798ff;
+  --color-accent-hover: #9eacff;
+  --color-danger: #ff8792;
+  --color-danger-hover: #402b33;
+  --color-focus: rgba(135, 152, 255, 0.28);
+  --color-shadow: rgba(0, 0, 0, 0.28);
+}
+
 body {
   display: flex;
   align-items: flex-start;
@@ -39,16 +54,38 @@ body {
   box-shadow: 0 12px 32px var(--color-shadow);
 }
 
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
 h1 {
-  margin: 0 0 24px;
+  margin: 0;
   font-size: 1.6rem;
-  text-align: center;
+}
+
+.theme-toggle {
+  flex: 0 0 auto;
+  padding: 8px 10px;
+  color: var(--color-text);
+  background: var(--color-page);
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  border-color: var(--color-accent);
 }
 
 .todo-form {
   display: flex;
   gap: 10px;
-  margin-bottom: 20px;
+  margin-bottom: 14px;
 }
 
 .todo-input {
@@ -80,6 +117,34 @@ h1 {
 
 .btn-add:hover {
   background: var(--color-accent-hover);
+}
+
+.todo-filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.filter-button {
+  flex: 1;
+  padding: 8px 10px;
+  color: var(--color-muted);
+  background: var(--color-page);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.filter-button:hover {
+  color: var(--color-text);
+}
+
+.filter-button.active {
+  color: var(--color-accent);
+  background: var(--color-surface);
+  border-color: var(--color-accent);
+  font-weight: 600;
 }
 
 .todo-list {
@@ -171,5 +236,16 @@ h1 {
 
   .app {
     padding: 20px 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .app-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .theme-toggle {
+    align-self: flex-end;
   }
 }
