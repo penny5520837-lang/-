@@ -79,6 +79,11 @@ function render() {
   emptyState.hidden = visibleTodos.length > 0;
   if (activeFilter === 'all') {
     emptyState.textContent = '還沒有任何待辦事項,新增一個吧!';
+  } else if (todos.length === 0) {
+    emptyState.textContent = '目前還沒有待辦事項，新增事項後即可使用篩選。';
+  } else if (visibleTodos.length === 0) {
+    const filterLabel = activeFilter === 'active' ? '未完成' : '已完成';
+    emptyState.textContent = `目前沒有符合「${filterLabel}」篩選的事項；事項並未刪除，只是被篩選條件隱藏。切換至「全部」即可查看。`;
   } else if (activeFilter === 'active') {
     emptyState.textContent = '沒有未完成的待辦事項。';
   } else {
