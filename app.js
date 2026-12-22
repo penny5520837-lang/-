@@ -9,6 +9,7 @@ const input = document.getElementById('todo-input');
 const list = document.getElementById('todo-list');
 const emptyState = document.getElementById('empty-state');
 const remainingCount = document.getElementById('remaining-count');
+const clearCompletedButton = document.getElementById('clear-completed');
 const filters = document.getElementById('todo-filters');
 const themeToggle = document.getElementById('theme-toggle');
 const themeMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
@@ -118,6 +119,11 @@ function render() {
   }
 
   remainingCount.textContent = `未完成:${todos.filter((todo) => !todo.completed).length} 項`;
+  const completedCount = todos.filter((todo) => todo.completed).length;
+  clearCompletedButton.disabled = completedCount === 0;
+  clearCompletedButton.textContent = completedCount > 0
+    ? `清除已完成（${completedCount}）`
+    : '清除已完成';
 }
 
 // 套用深淺色主題並更新切換按鈕。
@@ -187,6 +193,18 @@ list.addEventListener('click', (event) => {
     return;
   }
 
+  saveTodos();
+  render();
+});
+
+clearCompletedButton.addEventListener('click', () => {
+  const completedCount = todos.filter((todo) => todo.completed).length;
+  if (completedCount === 0) return;
+
+  const confirmed = confirm(`確定要清除全部 ${completedCount} 筆已完成的待辦事項嗎？`);
+  if (!confirmed) return;
+
+  todos = todos.filter((todo) => !todo.completed);
   saveTodos();
   render();
 });
