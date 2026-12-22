@@ -1,6 +1,8 @@
 // 待辦清單以原生 JavaScript 實作，並儲存在瀏覽器的 localStorage。
 
 const STORAGE_KEY = 'todo-list-v1';
+const FILTER_STORAGE_KEY = 'todo-list-filter';
+const validFilters = ['all', 'active', 'completed'];
 
 const form = document.getElementById('todo-form');
 const input = document.getElementById('todo-input');
@@ -12,7 +14,7 @@ const themeToggle = document.getElementById('theme-toggle');
 const themeMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
 let todos = loadTodos();
-let activeFilter = 'all';
+let activeFilter = loadActiveFilter();
 let savedTheme = localStorage.getItem('todo-list-theme');
 let hasManualTheme = savedTheme === 'light' || savedTheme === 'dark';
 let currentTheme = hasManualTheme
@@ -40,6 +42,31 @@ function loadTodos() {
 // 將目前的待辦清單儲存至 localStorage。
 function saveTodos() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
+}
+
+// 從 localStorage 載入篩選條件；無效值或讀取失敗時回退為全部。
+function loadActiveFilter() {
+  try {
+    const savedFilter = localStorage.getItem(FILTER_STORAGE_KEY);
+    return validFilters.includes(savedFilter) ? savedFilter : 'all';
+  } catch (error) {
+    console.warn('載入篩選條件失敗，將顯示全部待辦事項。', error);
+    return 'all';
+  }
+}
+
+// 儲存目前選擇的篩選條件。
+function saveActiveFilter() {
+  localStorage.setItem(FILTER_STORAGE_KEY, activeFilter);
+}
+
+// 更新篩選按鈕的選中狀態。
+function updateFilterButtons() {
+  filters.querySelectorAll('[data-filter]').forEach((filterButton) => {
+    const isActive = filterButton.dataset.filter === activeFilter;
+    filterButton.classList.toggle('active', isActive);
+    filterButton.setAttribute('aria-pressed', String(isActive));
+  });
 }
 
 // 依照目前資料更新清單、空狀態提示與未完成數量。
@@ -121,11 +148,8 @@ filters.addEventListener('click', (event) => {
   if (!button) return;
 
   activeFilter = button.dataset.filter;
-  filters.querySelectorAll('[data-filter]').forEach((filterButton) => {
-    const isActive = filterButton === button;
-    filterButton.classList.toggle('active', isActive);
-    filterButton.setAttribute('aria-pressed', String(isActive));
-  });
+  saveActiveFilter();
+  updateFilterButtons();
   render();
 });
 
@@ -168,4 +192,5 @@ list.addEventListener('click', (event) => {
 });
 
 applyTheme(currentTheme);
+updateFilterButtons();
 render();
